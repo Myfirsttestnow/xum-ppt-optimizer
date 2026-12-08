@@ -1,0 +1,23 @@
+Xum PPT Optimizer | XumWorks
+
+1. Se baixou o Setup.exe, execute e siga o instalador em portugues.
+2. Abra Xum PPT Optimizer pelo atalho. O Windows permite desinstalar depois.
+   Alternativa portatil: extraia TODO o ZIP e mantenha tools junto do EXE.
+3. Escolha ou arraste um PPT salvo para analisar fontes, videos e imagens.
+4. Revise as escolhas e gere uma copia otimizada ou exporte as midias/fontes.
+
+Windows 10/11 x64 com .NET Framework 4.8. Python, Alley e Format Factory nao
+sao necessarios para usar este pacote. PowerPoint desktop e necessario apenas
+para usar o PPT aberto, navegar aos slides e renderizar pelo PowerPoint.
+
+O arquivo original e preservado. Confira visualmente a copia no computador
+de exibicao antes do evento, especialmente cores, detalhes de produto e loops.
+
+Atualizacoes: consulta publica ao GitHub, sem login. O instalador e verificado,
+preparado e aplicado ao fechar. Em Atualizacoes e possivel desativar a consulta.
+Para publicar uma nova versao, envie as alteracoes para main no repositorio:
+https://github.com/Myfirsttestnow/xum-ppt-optimizer
+
+Desenvolvido pela XumWorks
+Duvidas: WhatsApp (11) 98761-4884
+https://wa.me/5511987614884

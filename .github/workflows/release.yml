@@ -1,0 +1,58 @@
+name: Build, test and publish Windows
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: xum-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: windows-2022
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Release version
+        shell: pwsh
+        run: |
+          "XUM_VERSION=3.0.$env:GITHUB_RUN_NUMBER" >> $env:GITHUB_ENV
+      - name: Verified FFmpeg runtime
+        shell: powershell
+        run: .\Suite\tools\bootstrap-ffmpeg.ps1
+      - name: Build unified app
+        shell: powershell
+        run: .\Suite\build.ps1 -Version $env:XUM_VERSION
+      - name: Media regression tests
+        shell: pwsh
+        run: |
+          $env:XUM_TEST_EXE = Join-Path $pwd 'dist\XumPPTOptimizer.exe'
+          python -m unittest discover -s tests -p 'test_*.py' -v
+      - name: Font regression tests
+        shell: powershell
+        run: .\PPT_Fontes\tests\run.ps1
+      - name: Unified analysis and update tests
+        run: python Suite/tests/run_tests.py
+      - name: Portable package and checksum
+        run: python Suite/tools/package.py --version ${{ env.XUM_VERSION }}
+      - name: Installer compiler
+        shell: powershell
+        run: .\Suite\tools\bootstrap-inno.ps1
+      - name: Windows installer
+        run: python Suite/tools/build-installer.py --version ${{ env.XUM_VERSION }}
+      - name: Install, update and uninstall smoke test
+        run: python Suite/tests/installer_smoke.py --version ${{ env.XUM_VERSION }}
+      - name: Publish public release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "v$env:XUM_VERSION" "dist/Xum_PPT_Optimizer-$env:XUM_VERSION-Setup.exe" "dist/Xum_PPT_Optimizer-$env:XUM_VERSION-Windows-x64.zip" 'dist/SHA256SUMS.txt' --repo $env:GITHUB_REPOSITORY --target $env:GITHUB_SHA --title "Xum PPT Optimizer $env:XUM_VERSION" --generate-notes

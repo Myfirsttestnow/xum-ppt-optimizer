@@ -1,0 +1,11 @@
+Xum PPT Optimizer
+Copyright (c) 2026 XumWorks. Todos os direitos reservados.
+
+A publicacao deste codigo para consulta e distribuicao do aplicativo nao
+concede uma licenca adicional de modificacao ou redistribuicao do codigo
+proprio da XumWorks. Para outros usos, entre em contato com a XumWorks.
+
+FFmpeg e ffprobe sao programas separados, distribuidos sob GPL v3.
+A licenca integral acompanha tools/ffmpeg/LICENSE. As informacoes da versao,
+compilacao e origem estao em tools/ffmpeg/README.txt e docs/DEPENDENCIAS.md.
+Fontes tipograficas mantem suas proprias licencas; a ferramenta nao as altera.

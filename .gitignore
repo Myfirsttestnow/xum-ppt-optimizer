@@ -1,7 +1,11 @@
+# User presentations and runtime output must never enter this public repository.
 *.pptx
 *.pptm
 *.ppsx
 *.ppsm
+*.potx
+*.potm
+*.pdf
 *.mp4
 *.mov
 *.zip
@@ -9,3 +13,13 @@
 *.dll
 dist/
 packaging/
+__pycache__/
+Suite/.build/
+Suite/assets/*.b64
+Suite/tools/prepare_modules.py
+vibra_art_base64.txt
+Vibra_*.png
+finalizar_fundo_vibra.ps1
+.codex/
+.agents/
+.aws/
