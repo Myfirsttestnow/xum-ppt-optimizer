@@ -12,6 +12,7 @@ FILES = ['README.md', 'LICENSE.txt', 'LEIA-PRIMEIRO.txt', '.gitignore',
          'Suite/installer/XumPPTOptimizer.iss',
          'Suite/tests/run_tests.py', 'PPT_Fontes/build.ps1',
          'Suite/tests/installer_smoke.py',
+         'Suite/tests/public-update-check.ps1',
          'PPT_Fontes/tests/run.ps1', 'PPT_Fontes/README.md', 'build.ps1']
 PATTERNS = ['src/*.cs', 'PPT_Fontes/src/*.cs', 'PPT_Fontes/tests/*.cs',
             'Suite/src/*.cs', 'Suite/tests/*.cs', 'tests/*.py', 'tests/*.cs', 'docs/*.md']

@@ -50,6 +50,9 @@ jobs:
         run: python Suite/tools/build-installer.py --version ${{ env.XUM_VERSION }}
       - name: Install, update and uninstall smoke test
         run: python Suite/tests/installer_smoke.py --version ${{ env.XUM_VERSION }}
+      - name: Public update downloads without login
+        shell: powershell
+        run: .\Suite\tests\public-update-check.ps1
       - name: Publish public release
         shell: pwsh
         env:
