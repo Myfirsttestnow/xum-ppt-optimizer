@@ -32,7 +32,7 @@ def main():
     assert exe.is_file() and (target/'tools/ffmpeg/ffmpeg.exe').is_file()
     assert (target/'xum-installed.txt').read_text().strip()==APPID
     sys.path.insert(0,str(ROOT/'tests'));from test_integration import make_deck
-    deck=target/'client-test.pptx';make_deck(deck,[{}]);original=deck.read_bytes()
+    deck=target/'client-test.pptx';make_deck(deck,[dict(shapes='')]);original=deck.read_bytes()
     report=folder/'analysis.json';run([exe,'--inspect',deck,report,'--skip-probe'])
     assert json.loads(report.read_text(encoding='utf-8-sig'))['Product']=='Xum PPT Optimizer'
     # The baseline has this update helper, but an older product version. Replace

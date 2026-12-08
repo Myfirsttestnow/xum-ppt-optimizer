@@ -152,7 +152,7 @@ namespace XumPptOptimizer
         public UpdateService(IUpdateTransport transport=null,string settingsFolder=null,bool? useInstaller=null)
         {
             installed=useInstaller??Product.IsInstalled(AppDomain.CurrentDomain.BaseDirectory);
-            this.transport=transport??new GitHubTransport();settings=settingsFolder??Product.SettingsFolder;Preferences=new UpdatePreferences();
+            this.transport=transport??new GitHubTransport();settings=settingsFolder??Product.UpdateStateFolder(AppDomain.CurrentDomain.BaseDirectory,installed);Preferences=new UpdatePreferences();
             try{if(File.Exists(Path.Combine(settings,"preferences.json")))Preferences=Json().Deserialize<UpdatePreferences>(File.ReadAllText(Path.Combine(settings,"preferences.json")))??new UpdatePreferences();}catch{}
             try{if(File.Exists(Path.Combine(settings,"ready.json"))){var p=Json().Deserialize<PendingUpdate>(File.ReadAllText(Path.Combine(settings,"ready.json")));if(p!=null && OwnStage(p.Directory) && File.Exists(p.Archive) && UpdatePackage.ParseVersion(p.Version)>UpdatePackage.ParseVersion(Product.Version))Pending=p;}}catch{}
         }

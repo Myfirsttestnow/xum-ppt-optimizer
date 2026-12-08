@@ -2,6 +2,8 @@ using System;
 using System.Drawing;
 using System.IO;
 using System.Reflection;
+using System.Security.Cryptography;
+using System.Text;
 
 namespace XumPptOptimizer
 {
@@ -20,6 +22,11 @@ namespace XumPptOptimizer
         public static bool IsInstalled(string folder)
         {try{return File.ReadAllText(Path.Combine(folder,InstallationMarker)).Trim()==InstallationId;}catch{return false;}}
         public static string SettingsFolder {get{return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"XumWorks","PPTOptimizer");}}
+        public static string UpdateStateFolder(string folder,bool installed)
+        {
+            string canonical=Path.GetFullPath(folder).TrimEnd(Path.DirectorySeparatorChar).ToUpperInvariant();
+            using(var hash=SHA256.Create())return Path.Combine(SettingsFolder,(installed?"installed-":"portable-")+BitConverter.ToString(hash.ComputeHash(Encoding.UTF8.GetBytes(canonical))).Replace("-","").Substring(0,24));
+        }
         public static Image LoadLogo(){using(var s=Assembly.GetExecutingAssembly().GetManifestResourceStream("Xum.Brand.png")){if(s==null)return null;using(var image=Image.FromStream(s))return new Bitmap(image);}}
         public static Icon LoadIcon(){using(var s=Assembly.GetExecutingAssembly().GetManifestResourceStream("Xum.App.ico")){return s==null?null:new Icon(s);}}
     }

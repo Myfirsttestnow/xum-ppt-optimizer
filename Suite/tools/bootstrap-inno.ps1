@@ -1,4 +1,5 @@
 $ErrorActionPreference = 'Stop'
+$ProgressPreference = 'SilentlyContinue'
 $projectRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 $compilerDir = Join-Path $projectRoot 'packaging\inno-6.7.4'
 $compiler = Join-Path $compilerDir 'ISCC.exe'

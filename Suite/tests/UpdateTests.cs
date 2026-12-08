@@ -22,6 +22,8 @@ public static class UpdateTests
     {using(var f=File.Create(path))using(var z=new ZipArchive(f,ZipArchiveMode.Create))foreach(var item in files)using(var s=z.CreateEntry(item.Key).Open())s.Write(item.Value,0,item.Value.Length);}
     public static void Run(string root,string fixture,string nextVersion)
     {
+        Check(Product.UpdateStateFolder(root,true)!=Product.UpdateStateFolder(root,false),"Installed and portable copies do not share pending update state");
+        Check(Product.UpdateStateFolder(root,true)!=Product.UpdateStateFolder(Path.Combine(root,"another-copy"),true),"Separate app directories have separate update state");
         string name=UpdatePackage.AssetName(nextVersion),zip=Path.Combine(root,"valid-update.zip");
         var files=new Dictionary<string,byte[]> {{Product.Executable,File.ReadAllBytes(fixture)},{"tools/ffmpeg/ffmpeg.exe",new byte[]{1,2,3}},{"tools/ffmpeg/ffprobe.exe",new byte[]{4,5,6}},{"tools/ffmpeg/LICENSE",Encoding.UTF8.GetBytes("Test fixture only")},{"README.md",Encoding.UTF8.GetBytes("Xum test")}};
         Zip(zip,files);byte[] bytes=File.ReadAllBytes(zip);string hash=UpdatePackage.Hash(zip);

@@ -1,4 +1,5 @@
 $ErrorActionPreference = 'Stop'
+$ProgressPreference = 'SilentlyContinue'
 $projectRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 $destination = Join-Path $projectRoot 'tools\ffmpeg'
 $expected = @{
@@ -15,8 +16,10 @@ $taskTemp = Join-Path $env:TEMP ('xum-ffmpeg-' + [Guid]::NewGuid().ToString('N')
 New-Item -ItemType Directory -Path $taskTemp -Force | Out-Null
 $archive = Join-Path $taskTemp 'ffmpeg.zip'
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+Write-Output 'Baixando a compilacao fixada do FFmpeg...'
 Invoke-WebRequest -UseBasicParsing -Uri 'https://github.com/GyanD/codexffmpeg/releases/download/9.1/ffmpeg-9.1-essentials_build.zip' -OutFile $archive
 if ((Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash -ne 'B9BBBB3ACECE000CBEEC994F856649354E52C773807841E78908374B24D658FD') { throw 'SHA-256 do FFmpeg nao confere.' }
+Write-Output 'SHA-256 conferido. Extraindo os conversores...'
 Expand-Archive -LiteralPath $archive -DestinationPath (Join-Path $taskTemp 'expanded')
 $buildRoot = Join-Path $taskTemp 'expanded\ffmpeg-9.1-essentials_build'
 New-Item -ItemType Directory -Path $destination -Force | Out-Null

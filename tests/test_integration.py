@@ -126,7 +126,7 @@ class IntegrationTests(unittest.TestCase):
         result=run_cli('--export',self.deck,self.dir/'export1.json','--use-suggestions')
         self.assertEqual(result['Result']['Exported'],2)
         for v in result['Analysis']['Videos']:
-            p=Path(v['Output']);self.assertEqual(p.parent,self.dir);self.assertEqual(p.read_bytes(),PAYLOAD)
+            p=Path(v['Output']);self.assertTrue(p.parent.samefile(self.dir));self.assertEqual(p.read_bytes(),PAYLOAD)
             self.assertIn(f"_slide_{v['Slide']:03d}_",p.name)
             self.assertEqual(v['Sha256'],hashlib.sha256(PAYLOAD).hexdigest())
         first_paths=[Path(v['Output']) for v in result['Analysis']['Videos']]
