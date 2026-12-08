@@ -205,7 +205,8 @@ namespace XumPptOptimizer
         public static void ValidateExecutable(string file,string version)
         {
             var info=FileVersionInfo.GetVersionInfo(file);
-            Version found;if(info.ProductName!=Product.Name || info.CompanyName!=Product.Publisher || !Version.TryParse(info.FileVersion,out found) || found.Major!=UpdatePackage.ParseVersion(version).Major || found.Minor!=UpdatePackage.ParseVersion(version).Minor || found.Build!=UpdatePackage.ParseVersion(version).Build)
+            // Inno Setup pads these Windows version-resource strings with spaces.
+            Version found;if((info.ProductName??"").Trim()!=Product.Name || (info.CompanyName??"").Trim()!=Product.Publisher || !Version.TryParse((info.FileVersion??"").Trim(),out found) || found.Major!=UpdatePackage.ParseVersion(version).Major || found.Minor!=UpdatePackage.ParseVersion(version).Minor || found.Build!=UpdatePackage.ParseVersion(version).Build)
                 throw new InvalidDataException("O executável não corresponde ao produto e à versão publicados.");
         }
         public void LaunchInstaller(bool restart)
@@ -250,7 +251,7 @@ namespace XumPptOptimizer
                 File.Delete(Path.Combine(settings,"ready.json"));File.Delete(pending.Archive);File.WriteAllText(log,"Atualizacao "+pending.Version+" concluida.",Encoding.UTF8);
                 if(restart)Process.Start(new ProcessStartInfo(old){UseShellExecute=true});return 0;
             }
-            catch(Exception ex){try{File.WriteAllText(log,ex.Message,Encoding.UTF8);}catch{}return 1;}
+            catch(Exception ex){try{File.WriteAllText(log,ex.ToString(),Encoding.UTF8);Console.Error.WriteLine(ex.ToString());}catch{}return 1;}
         }
         public static void ApplyFiles(string payload,string target)
         {

@@ -43,7 +43,12 @@ def main():
     package=stage/setup.name;shutil.copy2(setup,package)
     sha=hashlib.sha256(package.read_bytes()).hexdigest()
     (settings/'ready.json').write_text(json.dumps({'Kind':'installer','Version':args.version,'Archive':str(package),'Sha256':sha,'Directory':str(stage)}),encoding='utf-8')
-    run([baseline,'--apply-update',stage,target,'2147483000','0'])
+    try:
+        run([baseline,'--apply-update',stage,target,'2147483000','0'])
+    except RuntimeError:
+        for log in [stage/'install-result.txt',stage/'setup.log']:
+            if log.exists(): print(log.name+'\n'+log.read_text(encoding='utf-8-sig',errors='replace')[-6000:])
+        raise
     assert not (settings/'ready.json').exists(),'Ready update was not applied'
     assert registered()==args.version
     updateReport=folder/'updated.json';run([exe,'--inspect',deck,updateReport,'--skip-probe'])

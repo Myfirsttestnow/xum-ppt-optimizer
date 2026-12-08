@@ -11,7 +11,7 @@ make_deck(folder/'Segundo.pptx',[dict(shapes=text),dict(shapes=text)])
 version=re.search(r'Value\s*=\s*"([\d.]+)"',(root/'Suite/.build/BuildVersion.cs').read_text(encoding='utf-8-sig')).group(1)
 major,minor,patch=map(int,version.split('.'));next_version=f'{major}.{minor}.{patch+1}'
 fixture=folder/'UpdatePayload.exe';cs=folder/'UpdatePayload.cs'
-cs.write_text(f'using System.Reflection;[assembly:AssemblyProduct("Xum PPT Optimizer")][assembly:AssemblyCompany("XumWorks")][assembly:AssemblyFileVersion("{next_version}.0")]public static class EmptyPayload{{public static int Main(){{return 0;}}}}')
+cs.write_text(f'using System.Reflection;[assembly:AssemblyProduct("Xum PPT Optimizer   ")][assembly:AssemblyCompany("XumWorks   ")][assembly:AssemblyFileVersion("{next_version}.0")]public static class EmptyPayload{{public static int Main(){{return 0;}}}}')
 compiler=Path(os.environ['WINDIR'])/'Microsoft.NET/Framework64/v4.0.30319/csc.exe'
 subprocess.run([str(compiler),'/nologo','/target:winexe',f'/out:{fixture}',str(cs)],check=True)
 sources=sorted((root/'src').glob('*.cs'))+sorted((root/'PPT_Fontes/src').glob('*.cs'))+sorted((root/'Suite/src').glob('*.cs'))+[root/'Suite/.build/BuildVersion.cs',root/'Suite/tests/SuiteTests.cs',root/'Suite/tests/UpdateTests.cs']
