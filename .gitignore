@@ -1,0 +1,11 @@
+*.pptx
+*.pptm
+*.ppsx
+*.ppsm
+*.mp4
+*.mov
+*.zip
+*.exe
+*.dll
+dist/
+packaging/
